@@ -1,0 +1,35 @@
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: mongo_db
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: root
+    volumes:
+      - mongo-data:/data/db
+    restart: always
+
+  postgresql:
+    image: postgres:latest
+    container_name: postgresql_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: product_db
+      PGDATA: /data/postgres
+    volumes:
+      - postgres:/data/postgres
+    networks:
+        - microservices
+
+volumes:
+  mongo-data:
+  postgres:
+
+networks:
+  microservices:
+    driver: bridge
